@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Car Predictor - Dark Mode</title>
+    <style>
+        /* PALET WARNA DARK MODE */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1f1f1f;
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --primary: #bb86fc; /* Purple */
+            --secondary: #03dac6; /* Teal */
+            --error: #cf6679;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: var(--card-bg);
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* Container Utama */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(187, 134, 252, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Result Box */
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid var(--secondary);
+            background-color: rgba(3, 218, 198, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-container h3 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .result-container p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        small {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">Prediksi AI</a>
+        <a href="/dashboard">Dashboard Analitik</a>
+    </nav>
+
+    <div class="main-content">
+        <div class="card">
+            <h2>CAR 2 PREDICT</h2>
+            
+            <form action="/predict" method="POST">
+                
+                <div class="form-group">
+                    <label>Tahun Pembuatan</label>
+                    <input type="number" name="tahun" placeholder="Contoh: 2018" required value="{{ val_tahun }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Harga Baru (Juta Rp)</label>
+                    <input type="number" step="any" name="harga_baru" placeholder="Contoh: 250" required value="{{ val_harga_baru }}">
+                    <small>*Harga referensi saat mobil gres</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Jarak Tempuh (KM)</label>
+                    <input type="number" name="km" placeholder="Contoh: 45000" required value="{{ val_km }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Bahan Bakar</label>
+                    <select name="bahan_bakar">
+                        <option value="0">Bensin (Petrol)</option>
+                        <option value="1">Solar (Diesel)</option>
+                        <option value="2">Gas (CNG)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Transmisi</label>
+                    <select name="transmisi">
+                        <option value="0">Manual</option>
+                        <option value="1">Automatic</option>
+                    </select>
+                </div>
+
+                <button type="submit">PREDIKSI HARGA</button>
+            </form>
+
+            {% if hasil_teks %}
+                <div class="result-container">
+                    <p>Estimasi Harga Jual:</p>
+                    <h3>{{ hasil_teks }}</h3>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
